@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+workspace/
+cursor-session-runner/node_modules/

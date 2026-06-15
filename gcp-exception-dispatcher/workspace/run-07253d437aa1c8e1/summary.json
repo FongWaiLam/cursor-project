@@ -1,0 +1,33 @@
+{
+  "environment": "nonprod",
+  "error_group_id": "CPPfwryJv43l_wE",
+  "execution_mode": "sdk_session_local",
+  "fingerprint": "babfa79f6e1c763cbbdd786a43313335c519f87bc920808b56a5c9b7e2073fb4",
+  "local_repo_path": "C:/Users/fwlam/Documents/koc/hktv_koc",
+  "outcome": {
+    "local_repo_path": "C:/Users/fwlam/Documents/koc/hktv_koc",
+    "reason": "Command '['C:\\\\Program Files\\\\Git\\\\cmd\\\\git.EXE', 'pull', '--ff-only', 'origin', 'dev']' returned non-zero exit status 1.",
+    "type": "agent_run_retryable_failure"
+  },
+  "project_id": "hktvmall-koc-nonprod",
+  "resolution": {
+    "confidence": 1.0,
+    "default_branch": "dev",
+    "project_id": "318",
+    "project_path": "hktv/tw/koc/hktv_koc",
+    "reason": "routing_map"
+  },
+  "run_id": "run-07253d437aa1c8e1",
+  "service": "hktv-koc-backend-mongo",
+  "severity": "ERROR",
+  "source_event_id": "slack-C0B0FKMGU56-1779264284.014139",
+  "status": "retryable_failure",
+  "triage": {
+    "action": "code_fix",
+    "category": "app_bug",
+    "confidence": 0.9,
+    "reason": "found NullPointer exception wording; matched in message: `exception is java.lang.NullPointerException] with root cau`",
+    "source": "rules"
+  },
+  "updated_at": "2026-05-20T08:04:51.778679+00:00"
+}

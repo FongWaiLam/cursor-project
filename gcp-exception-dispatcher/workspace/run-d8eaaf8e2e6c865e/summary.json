@@ -1,0 +1,32 @@
+{
+  "environment": "nonprod",
+  "error_group_id": "CPKelaH1_oC_TQ",
+  "execution_mode": "sdk_session_local",
+  "fingerprint": "915cf803fc989ef9b53cd8dd4d2567110682ff487be0c48fb6d9114554dc9b48",
+  "outcome": {
+    "action": "notify",
+    "reason": "The upstream image upload service returned a system error, which is an external dependency issue and not a defect in the application code.",
+    "type": "triage_skip"
+  },
+  "project_id": "hktvmall-koc-nonprod",
+  "resolution": {
+    "confidence": 1.0,
+    "default_branch": "dev",
+    "project_id": "318",
+    "project_path": "hktv/tw/koc/hktv_koc",
+    "reason": "routing_map"
+  },
+  "run_id": "run-d8eaaf8e2e6c865e",
+  "service": "hktv-koc-backend-mongo",
+  "severity": "ERROR",
+  "source_event_id": "slack-C088BCBA294-1780037093.406179",
+  "status": "notify",
+  "triage": {
+    "action": "notify",
+    "category": "upstream_error",
+    "confidence": 0.75,
+    "reason": "The upstream image upload service returned a system error, which is an external dependency issue and not a defect in the application code.",
+    "source": "cursor"
+  },
+  "updated_at": "2026-05-29T06:45:39.258124+00:00"
+}

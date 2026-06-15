@@ -1,0 +1,33 @@
+{
+  "environment": "nonprod",
+  "error_group_id": "CPPfwryJv43l_wE",
+  "execution_mode": "sdk_session_local",
+  "fingerprint": "babfa79f6e1c763cbbdd786a43313335c519f87bc920808b56a5c9b7e2073fb4",
+  "outcome": {
+    "reason": "[WinError 2] The system cannot find the file specified",
+    "type": "agent_run_retryable_failure",
+    "workspace_repo_path": "C:\\Users\\fwlam\\Documents\\cursor-project\\gcp-exception-dispatcher\\workspace\\repos\\hktv__tw__koc__hktv_koc"
+  },
+  "project_id": "hktvmall-koc-nonprod",
+  "resolution": {
+    "confidence": 1.0,
+    "default_branch": "dev",
+    "project_id": "318",
+    "project_path": "hktv/tw/koc/hktv_koc",
+    "reason": "routing_map"
+  },
+  "run_id": "run-f014a6903a2eb502",
+  "service": "hktv-koc-backend-mongo",
+  "severity": "ERROR",
+  "source_event_id": "slack-C0B0FKMGU56-1779265906.274129",
+  "status": "retryable_failure",
+  "triage": {
+    "action": "code_fix",
+    "category": "app_bug",
+    "confidence": 0.9,
+    "reason": "found NullPointer exception wording; matched in message: `exception is java.lang.NullPointerException] with root cau`",
+    "source": "rules"
+  },
+  "updated_at": "2026-05-20T08:31:50.006100+00:00",
+  "workspace_repo_path": "C:\\Users\\fwlam\\Documents\\cursor-project\\gcp-exception-dispatcher\\workspace\\repos\\hktv__tw__koc__hktv_koc"
+}

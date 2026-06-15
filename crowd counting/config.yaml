@@ -1,0 +1,6 @@
+source: 0
+model_name: DM-Count
+model_weights: SHB
+inference_interval_seconds: 5
+show_density_overlay: true
+zones_file: zones.json

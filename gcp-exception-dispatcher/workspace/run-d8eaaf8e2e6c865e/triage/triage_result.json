@@ -1,0 +1,5 @@
+{
+  "action": "notify",
+  "category": "upstream_error",
+  "reason": "The upstream image upload service returned a system error, which is an external dependency issue and not a defect in the application code."
+}

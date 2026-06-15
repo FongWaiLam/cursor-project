@@ -1,0 +1,5 @@
+.env
+node_modules/
+playwright/.auth/
+playwright/.browser-profile/
+google_auth.json

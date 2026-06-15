@@ -1,0 +1,40 @@
+{
+  "environment": "nonprod",
+  "error_group_id": "CPPfwryJv43l_wE",
+  "execution_mode": "sdk_session_local",
+  "fingerprint": "babfa79f6e1c763cbbdd786a43313335c519f87bc920808b56a5c9b7e2073fb4",
+  "outcome": {
+    "mr_iid": 1236,
+    "mr_url": "https://ite-git01.hktv.com.hk/hktv/tw/koc/hktv_koc/-/merge_requests/1236",
+    "type": "draft_mr_created",
+    "workspace_repo_path": "C:\\Users\\fwlam\\Documents\\cursor-project\\gcp-exception-dispatcher\\workspace\\repos\\hktv__tw__koc__hktv_koc"
+  },
+  "project_id": "hktvmall-koc-nonprod",
+  "resolution": {
+    "confidence": 1.0,
+    "default_branch": "dev",
+    "project_id": "318",
+    "project_path": "hktv/tw/koc/hktv_koc",
+    "reason": "routing_map"
+  },
+  "run_id": "run-350edf952f62efe0",
+  "service": "hktv-koc-backend-mongo",
+  "session": {
+    "agent_id": "agent-3d6446a6-5373-4048-b70e-a43922582613",
+    "repo_prepare_reference": "C:\\Users\\fwlam\\Documents\\cursor-project\\gcp-exception-dispatcher\\workspace\\repos\\hktv__tw__koc__hktv_koc",
+    "repo_prepare_source": "workspace_repo",
+    "run_id": "run-b1ed1249-cec4-4d5e-a810-ec82b00f53d2"
+  },
+  "severity": "ERROR",
+  "source_event_id": "slack-C0B0FKMGU56-1779266718.090269",
+  "status": "code_fix_completed",
+  "triage": {
+    "action": "code_fix",
+    "category": "app_bug",
+    "confidence": 0.9,
+    "reason": "found NullPointer exception wording; matched in message: `exception is java.lang.NullPointerException] with root cau`",
+    "source": "rules"
+  },
+  "updated_at": "2026-05-20T08:55:20.407904+00:00",
+  "workspace_repo_path": "C:\\Users\\fwlam\\Documents\\cursor-project\\gcp-exception-dispatcher\\workspace\\repos\\hktv__tw__koc__hktv_koc"
+}

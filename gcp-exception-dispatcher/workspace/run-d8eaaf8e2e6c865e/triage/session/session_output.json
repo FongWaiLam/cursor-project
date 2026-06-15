@@ -1,0 +1,9 @@
+{
+  "status": "finished",
+  "agent_id": "agent-f04d099d-1ada-4ae5-ac02-0c2b67c7e765",
+  "sdk_run_id": "run-30ab60ed-8f27-4986-85c0-a6ea1a06969d",
+  "assistant_text": "{\"action\":\"notify\",\"category\":\"upstream_error\",\"reason\":\"The upstream image upload service returned a system error, which is an external dependency issue and not a defect in the application code.\"}",
+  "error": "",
+  "error_kind": "",
+  "transcript_path": "C:\\Users\\fwlam\\Documents\\cursor-project\\gcp-exception-dispatcher\\workspace\\run-d8eaaf8e2e6c865e\\triage\\session\\session_transcript.json"
+}

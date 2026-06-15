@@ -1,0 +1,17 @@
+{
+  "name": "data-studio-auth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright storageState auth for Google Looker / Data Studio",
+  "scripts": {
+    "login": "node scripts/auth_generator.js",
+    "check": "node scripts/check_session.js",
+    "open": "node scripts/run_with_storage_state.js",
+    "inspect": "node scripts/inspect_cookies.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}

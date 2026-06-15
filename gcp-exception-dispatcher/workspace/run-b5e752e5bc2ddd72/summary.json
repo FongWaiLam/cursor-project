@@ -1,0 +1,22 @@
+{
+  "environment": "nonprod",
+  "fingerprint": "babfa79f6e1c763cbbdd786a43313335c519f87bc920808b56a5c9b7e2073fb4",
+  "outcome": {
+    "duplicate_count_in_window": 1,
+    "first_seen_at": "2026-05-20T08:04:47.776586+00:00",
+    "match_key": "group:hktvmall-koc-nonprod:cppfwryjv43l_we",
+    "match_kind": "error_group",
+    "prior_run_id": "run-07253d437aa1c8e1",
+    "type": "deduped",
+    "window_seconds": 2592000
+  },
+  "project_id": "hktvmall-koc-nonprod",
+  "resolution": null,
+  "run_id": "run-b5e752e5bc2ddd72",
+  "service": "hktv-koc-backend-mongo",
+  "severity": "ERROR",
+  "source_event_id": "slack-C0B0FKMGU56-1779265081.672079",
+  "status": "deduped",
+  "triage": null,
+  "updated_at": "2026-05-20T08:18:05.594110+00:00"
+}

@@ -131,19 +131,28 @@ export function runAgentCli(
 }
 
 /**
- * Trims output for Slack; max length to avoid API limits.
+ * Body for `chat.postMessage`: on success, only the agent’s stdout (no exit-code / section headers).
+ * On failure, stderr then stdout, still without technical wrappers.
  */
-export function formatSlackExcerpt(
-  out: { stdout: string; stderr: string; exitCode: number | null },
+export function formatSlackChatMessage(
+  out: { stdout: string; stderr: string },
+  ok: boolean,
   max = 3500
 ): string {
   const head = (s: string) => (s.length > max ? s.slice(0, max) + "\n…(truncated)" : s);
-  const parts = [
-    `exit code: ${out.exitCode === null ? "n/a" : out.exitCode}`,
-    out.stderr.trim() ? `--- stderr ---\n${head(out.stderr)}` : "",
-    out.stdout.trim() ? `--- stdout ---\n${head(out.stdout)}` : "",
-  ]
-    .filter(Boolean)
-    .join("\n\n");
-  return head(parts);
+  if (ok) {
+    const t = out.stdout.trim();
+    if (t) {
+      return head(t);
+    }
+    const e = out.stderr.trim();
+    if (e) {
+      return head(e);
+    }
+    return "_(Done — no output text.)_";
+  }
+  const err = out.stderr.trim();
+  const o = out.stdout.trim();
+  const combined = [err, o].filter(Boolean).join("\n\n") || "No error details.";
+  return head(combined);
 }

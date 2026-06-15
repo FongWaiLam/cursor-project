@@ -2,7 +2,7 @@
   "name": "slack-cursor-bridge",
   "version": "1.0.0",
   "private": true,
-  "description": "Local Slack app that forwards app mentions to Cursor CLI agent on Windows",
+  "description": "Local Slack app that forwards mentions to Cursor (@cursor/sdk or agent CLI) on Windows",
   "type": "module",
   "main": "dist/slack.app.js",
   "scripts": {
@@ -15,6 +15,8 @@
     "node": ">=18"
   },
   "dependencies": {
+    "@cursor/sdk": "^1.0.12",
+    "@google-cloud/logging": "^11.0.0",
     "@slack/bolt": "^4.2.0",
     "dotenv": "^16.4.7"
   },

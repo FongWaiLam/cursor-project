@@ -1,0 +1,31 @@
+{
+  "handled": [
+    {
+      "duplicate_count": 0,
+      "error_group_id": "CPPfwryJv43l_wE",
+      "fingerprint": "babfa79f6e1c763cbbdd786a43313335c519f87bc920808b56a5c9b7e2073fb4",
+      "first_seen_at_epoch": 1779264287.776586,
+      "last_seen_at_epoch": 1779264287.776586,
+      "match_key": "fp:babfa79f6e1c763cbbdd786a43313335c519f87bc920808b56a5c9b7e2073fb4",
+      "match_kind": "fingerprint",
+      "project_id": "hktvmall-koc-nonprod",
+      "run_id": "run-07253d437aa1c8e1",
+      "service": "hktv-koc-backend-mongo",
+      "window_seconds": 2592000
+    },
+    {
+      "duplicate_count": 1,
+      "error_group_id": "CPPfwryJv43l_wE",
+      "fingerprint": "babfa79f6e1c763cbbdd786a43313335c519f87bc920808b56a5c9b7e2073fb4",
+      "first_seen_at_epoch": 1779264287.776586,
+      "last_seen_at_epoch": 1779265085.590888,
+      "match_key": "group:hktvmall-koc-nonprod:cppfwryjv43l_we",
+      "match_kind": "error_group",
+      "project_id": "hktvmall-koc-nonprod",
+      "run_id": "run-07253d437aa1c8e1",
+      "service": "hktv-koc-backend-mongo",
+      "window_seconds": 2592000
+    }
+  ],
+  "version": 2
+}

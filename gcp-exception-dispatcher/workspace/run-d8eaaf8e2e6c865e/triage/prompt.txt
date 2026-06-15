@@ -1,0 +1,89 @@
+You are triaging a production exception. Classification only — do not edit files or run fixes.
+
+Follow the triage skill (also pasted below). Skill file: C:\Users\fwlam\Documents\cursor-project\automated-coding\.cursor\skills\triage\SKILL.md
+
+--- TRIAGE SKILL ---
+---
+name: triage
+description: Classify GCP production exceptions for automated remediation. Use when deciding code_fix vs notify vs investigate before any repo edits.
+---
+
+# Exception triage
+
+You classify production exceptions for an automated dispatcher. **Do not edit code, create branches, or open merge requests.** Output classification only.
+
+Events may include GCP Error Reporting enrichment in `labels` (`error_group_id`, `error_group_count`) and a stacktrace from the representative event. Use that context when deciding patchability.
+
+## Actions
+
+| action | When to use |
+|--------|-------------|
+| `code_fix` | Reproducible defect in **application-owned** logic; a small, testable patch can fix it |
+| `notify` | Infra, config, IAM, quota, transient upstream, or already-handled noise — humans need awareness |
+| `investigate` | Unclear root cause, security-sensitive, or missing information — human triage before code |
+
+## Gates (all must pass for `code_fix`)
+
+1. **Ownership** — failure is in application code you own, not purely IAM/env/quota/upstream 5xx
+2. **Reproducibility** — same signature would recur for the same input/state
+3. **Patchability** — fix is one sentence and verifiable with a test
+
+If any gate fails → not `code_fix`.
+
+## Examples
+
+| Signal | action |
+|--------|--------|
+| Null pointer / parse crash in app code | `code_fix` |
+| GCP secret or IAM permission denied | `notify` |
+| Payment provider timeout 2 minutes | `notify` |
+| CPU quota exceeded | `notify` |
+| Malformed webhook crashes parser | `code_fix` |
+| Auth drift, 401/403, token expired | `investigate` |
+| First-seen error, vague message, no stack | `investigate` |
+| Performance / latency spike | `notify` |
+
+## Conflict rule
+
+When signals mix (e.g. null pointer **and** quota message), prefer **`notify`** over `code_fix`.
+
+## Output format
+
+Respond with **only** a single JSON object (no markdown fences):
+
+```json
+{"action":"code_fix|notify|investigate","category":"short_snake_case","reason":"one sentence"}
+```
+
+--- END SKILL ---
+
+Exception to classify:
+- Run ID: run-d8eaaf8e2e6c865e
+- Service: hktv-koc-backend-mongo
+- GCP Project: hktvmall-koc-nonprod
+- Environment: nonprod
+- Severity: ERROR
+- Message: upload image error, response: {"status":{"message":["Image Upload Server System Error "],"code":"fail"}}
+com.hktvmall.hktv_koc.exception.UploadImageException: Image Upload Service System Exception, reason: responseEntity or its data is null
+	at com.hktvmall.hktv_koc.service.impl.MediaServiceImpl.uploadImage(MediaServiceImpl.java:137)
+	at com.hktvmall.hktv_koc.service.impl.MediaServiceImpl$$FastClassBySpringCGLIB$$b2033545.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.invokeJoinpoint(CglibAopProxy.java:783)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:753)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
+	at com.hktvmall.hktv_koc.tracing.TransactionalTraceAspect.traceTransaction(TransactionalTraceAspect.java:37)
+	at jdk.internal.reflect.GeneratedMethodAccessor554.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:634)
+	at org.springframework.aop.
+...[truncated]
+- Stacktrace:
+*
+- Labels: {"error_detail_url": "https://console.cloud.google.com/errors/detail/CPKelaH1_oC_TQ;locations=global;time=P30D?project=hktvmall-koc-nonprod&utm_source=error-reporting-notification&utm_medium=slack&utm_content=new-error", "error_group_affected_users": "0", "error_group_count": "1", "error_group_id": "CPKelaH1_oC_TQ", "ingress": "slack_socket_gcp_monitoring", "k8s_pod": "hktv-koc-backend-mongo-deployment-7847f8f9c9-xqxwx*", "slack_channel": "C088BCBA294", "slack_thread_ts": "1780037093.406179", "slack_ts": "1780037093.406179"}
+
+If labels include `error_detail_url` for console.cloud.google.com, treat it as reference only. Do not rely on opening the console URL because automation may not have an authenticated Google session.
+
+Write your decision to `triage_result.json` in the current directory with keys: action, category, reason.
+Also print the same JSON object as the last line of your response.

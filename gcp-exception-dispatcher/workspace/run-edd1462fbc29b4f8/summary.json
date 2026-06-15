@@ -1,0 +1,33 @@
+{
+  "environment": "nonprod",
+  "error_group_id": "CPPfwryJv43l_wE",
+  "execution_mode": "sdk_session_local",
+  "fingerprint": "babfa79f6e1c763cbbdd786a43313335c519f87bc920808b56a5c9b7e2073fb4",
+  "local_repo_path": "C:/Users/fwlam/Documents/koc/hktv_koc",
+  "outcome": {
+    "local_repo_path": "C:/Users/fwlam/Documents/koc/hktv_koc",
+    "reason": "found NullPointer exception wording; matched in message: `exception is java.lang.NullPointerException] with root cau`",
+    "type": "code_fix_started"
+  },
+  "project_id": "hktvmall-koc-nonprod",
+  "resolution": {
+    "confidence": 1.0,
+    "default_branch": "dev",
+    "project_id": "318",
+    "project_path": "hktv/tw/koc/hktv_koc",
+    "reason": "routing_map"
+  },
+  "run_id": "run-edd1462fbc29b4f8",
+  "service": "hktv-koc-backend-mongo",
+  "severity": "ERROR",
+  "source_event_id": "slack-C0B0FKMGU56-1779265835.689689",
+  "status": "code_fix_started",
+  "triage": {
+    "action": "code_fix",
+    "category": "app_bug",
+    "confidence": 0.9,
+    "reason": "found NullPointer exception wording; matched in message: `exception is java.lang.NullPointerException] with root cau`",
+    "source": "rules"
+  },
+  "updated_at": "2026-05-20T08:30:39.895097+00:00"
+}

@@ -1,0 +1,4 @@
+google-cloud-logging
+flask
+python-dotenv
+slack-sdk

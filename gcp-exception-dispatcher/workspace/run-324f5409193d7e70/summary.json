@@ -1,0 +1,32 @@
+{
+  "environment": "nonprod",
+  "error_group_id": "CIano8GymoK09gE",
+  "execution_mode": "sdk_session_local",
+  "fingerprint": "9cefb0908e517746163ba8a544eb6a8e916d3e31edad7b3c188bab497d2ad9d6",
+  "outcome": {
+    "action": "investigate",
+    "reason": "matched rule `UserNotExistsException`; matched in message: `UserNotExistsException :  com.hktvmall.hktv_ko`",
+    "type": "triage_skip"
+  },
+  "project_id": "hktvmall-koc-nonprod",
+  "resolution": {
+    "confidence": 1.0,
+    "default_branch": "dev",
+    "project_id": "318",
+    "project_path": "hktv/tw/koc/hktv_koc",
+    "reason": "routing_map"
+  },
+  "run_id": "run-324f5409193d7e70",
+  "service": "hktv-koc-backend-mongo",
+  "severity": "ERROR",
+  "source_event_id": "slack-C088BCBA294-1779855076.044619",
+  "status": "investigate",
+  "triage": {
+    "action": "investigate",
+    "category": "unknown",
+    "confidence": 0.9,
+    "reason": "matched rule `UserNotExistsException`; matched in message: `UserNotExistsException :  com.hktvmall.hktv_ko`",
+    "source": "rules"
+  },
+  "updated_at": "2026-05-27T04:11:25.033064+00:00"
+}
